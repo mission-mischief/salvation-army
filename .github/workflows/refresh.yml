@@ -15,13 +15,17 @@ jobs:
           node-version: '20'
       - name: Install dependencies
         run: npm install
-      - name: Fetch Salvation Army locations
+      - name: Fetch Salvation Army locations (Athena)
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
           ATHENA_OUTPUT_BUCKET: ${{ secrets.ATHENA_OUTPUT_BUCKET }}
         run: node scripts/fetch-salvation-army.js
+      - name: Fetch Salvation Army locations (OSM)
+        run: node scripts/supplement-osm.js
+      - name: Merge and dedupe
+        run: node scripts/merge.js
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
