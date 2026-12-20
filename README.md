@@ -1,10 +1,10 @@
 # Salvation Army Locations
 
-A dataset of Salvation Army thrift stores and donation centers across the United States, updated automatically and served as a static JSON API via GitHub Pages.
+A dataset of Salvation Army thrift stores and donation centers across the United States, served as a static JSON API via GitHub Pages.
 
 ## Data
 
-**[`data/salvation-army.json`](https://mission-mischief.github.io/salvation-army/data/salvation-army.json)** — A list of US Salvation Army locations with name, address, coordinates, phone, and website.
+**[`data/salvation-army.json`](https://mission-mischief.github.io/salvation-army/data/salvation-army.json)** — 3,488 US Salvation Army locations with name, address, coordinates, phone, and website.
 
 Each record includes:
 - `id` — unique identifier
@@ -13,15 +13,16 @@ Each record includes:
 - `lat`, `lng` — coordinates
 - `phone`, `website` — contact info
 - `verified`, `active`, `flagged` — status flags
+- `source` — data origin
 - `lastUpdated` — date last refreshed
 
 ## How It Works
 
-Location data is queried from the [Overture Maps](https://overturemaps.org/) places dataset via AWS Athena, transformed, and written to `data/salvation-army.json`. A GitHub Actions workflow keeps the data up to date.
+Location data is fetched directly from the official Salvation Army location finder at [salvationarmyusa.org](https://www.salvationarmyusa.org/location-finder/), merged with a supplemental Athena query, deduped by proximity, and written to `data/salvation-army.json`. A GitHub Actions workflow keeps the data up to date monthly.
 
 ## Data Source
 
-Data sourced from [Overture Maps Foundation](https://overturemaps.org/) — an open map dataset built on contributions from Amazon, Meta, Microsoft, and TomTom, available under the [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) license.
+Data sourced from [The Salvation Army USA](https://www.salvationarmyusa.org/) via their public location finder.
 
 ## License
 
