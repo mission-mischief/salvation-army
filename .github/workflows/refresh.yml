@@ -19,17 +19,30 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
+          AWS_DEFAULT_REGION: us-east-1
           ATHENA_OUTPUT_BUCKET: ${{ secrets.ATHENA_OUTPUT_BUCKET }}
         run: node scripts/fetch-salvation-army.js
-      - name: Fetch Salvation Army locations (OSM)
+      - name: Fetch Salvation Army locations (salvationarmyusa.org)
         run: node scripts/supplement-osm.js
       - name: Merge and dedupe
         run: node scripts/merge.js
+      - name: Validate count
+        run: |
+          COUNT=$(node -e "const fs=require('fs'); const d=JSON.parse(fs.readFileSync('./data/salvation-army.json','utf8')); console.log(d.length);")
+          echo "Record count: $COUNT"
+          if [ "$COUNT" -lt 3000 ]; then
+            echo "ERROR: Only $COUNT records — expected 3000+. Aborting commit."
+            exit 1
+          fi
+      - name: Update README record count
+        run: |
+          COUNT=$(node -e "const fs=require('fs'); const d=JSON.parse(fs.readFileSync('./data/salvation-army.json','utf8')); console.log(d.length);")
+          DATE=$(date -u +%Y-%m-%d)
+          sed -i "s|<!-- RECORD_COUNT_START -->.*<!-- RECORD_COUNT_END -->|<!-- RECORD_COUNT_START -->\n**Total records: $COUNT** — last updated $DATE\n<!-- RECORD_COUNT_END -->|" README.md
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/salvation-army.json
+          git add data/salvation-army.json data/osm-salvation-army.json README.md
           git diff --staged --quiet || git commit -m "chore: refresh Salvation Army data $(date -u +%Y-%m-%d)"
           git push
