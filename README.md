@@ -8,7 +8,7 @@ Salvation Army location data for [Mission Mischief](https://missionmischief.onli
 https://mission-mischief.github.io/salvation-army/data/salvation-army.json
 ```
 
-<!-- RECORD_COUNT_START -->3490<!-- RECORD_COUNT_END -->
+<!-- RECORD_COUNT_START -->3488<!-- RECORD_COUNT_END -->
 
 ## Schema
 
