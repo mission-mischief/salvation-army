@@ -8,9 +8,7 @@ Salvation Army location data for [Mission Mischief](https://missionmischief.onli
 https://mission-mischief.github.io/salvation-army/data/salvation-army.json
 ```
 
-<!-- RECORD_COUNT_START -->
-**Total records: 3,490** — last updated 2026-12-21
-<!-- RECORD_COUNT_END -->
+<!-- RECORD_COUNT_START -->3490<!-- RECORD_COUNT_END -->
 
 ## Schema
 
@@ -20,24 +18,22 @@ https://mission-mischief.github.io/salvation-army/data/salvation-army.json
   "name": "Salvation Army",
   "brand": "The Salvation Army",
   "type": "salvation_army",
+  "subtype": "thrift_store",
   "address": "936 U.S. 287 Frontage Rd",
   "city": "Mansfield",
   "state": "TX",
   "zip": "76063",
   "lat": 32.58187904,
   "lng": -97.1286055,
-  "website": "http://www.salvationarmyusa.org/",
   "phone": "+16825188961",
-  "verified": false,
-  "active": true,
-  "flagged": false,
-  "flagCount": 0,
-  "ratingAvg": null,
-  "ratingCount": 0,
+  "website": "http://www.salvationarmyusa.org/",
+  "hasEvents": false,
   "overtureId": "5470b8b5-5db6-4709-a0db-d480e60e4bbc",
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2025-01-06"
 }
 ```
+
+> Future fields to consider: `verified`, `active`, `flagged`, `flagCount`, `ratingAvg`, `ratingCount` — for moderation and user ratings once that system is built.
 
 ## How It Works
 
